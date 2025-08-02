@@ -1,0 +1,53 @@
+<!-- Assignment No. 2 (Table) - Merged Cells Table -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Merged Cell Table</title>
+</head>
+<body>
+
+  <table style="
+    border: 1px solid black;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    text-align: center;
+    margin: auto;
+    background-color: #e6e6e6;">
+    
+    <!-- Caption -->
+    <caption style="font-style: italic; padding: 10px;">A test table with merged cells</caption>
+
+    <!-- Header Row 1 -->
+    <tr>
+      <th rowspan="2" style="border: 1px solid black; padding: 10px;"></th>
+      <th colspan="2" style="border: 1px solid black; padding: 10px;">Average</th>
+      <th rowspan="2" style="border: 1px solid black; padding: 10px;">Red<br>eyes</th>
+    </tr>
+
+    <!-- Header Row 2 -->
+    <tr>
+      <th style="border: 1px solid black; padding: 10px;">height</th>
+      <th style="border: 1px solid black; padding: 10px;">weight</th>
+    </tr>
+
+    <!-- Males Row -->
+    <tr>
+      <td style="border: 1px solid black; padding: 10px; font-weight: bold;">Males</td>
+      <td style="border: 1px solid black; padding: 10px;">1.9</td>
+      <td style="border: 1px solid black; padding: 10px;">0.003</td>
+      <td style="border: 1px solid black; padding: 10px;">40%</td>
+    </tr>
+
+    <!-- Females Row -->
+    <tr>
+      <td style="border: 1px solid black; padding: 10px; font-weight: bold;">Females</td>
+      <td style="border: 1px solid black; padding: 10px;">1.7</td>
+      <td style="border: 1px solid black; padding: 10px;">0.002</td>
+      <td style="border: 1px solid black; padding: 10px;">43%</td>
+    </tr>
+
+  </table>
+
+</body>
+</html>
