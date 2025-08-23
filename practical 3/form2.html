@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HTML Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+    .form-container {
+      width: 400px;
+      margin: 50px auto;
+      background: #e9eef2;
+      padding: 20px;
+      border: 2px solid #333;
+      border-radius: 8px;
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: inline-block;
+      width: 130px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    input[type="text"], input[type="date"], input[type="email"], input[type="text"] {
+      width: 200px;
+      padding: 5px;
+      border: 1px solid #999;
+      border-radius: 4px;
+    }
+    .btn-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+    input[type="submit"], input[type="reset"] {
+      background: #999;
+      border: none;
+      padding: 10px 20px;
+      margin: 0 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover, input[type="reset"]:hover {
+      background: #666;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>HTML Form</h2>
+    <form>
+      <label>First Name :</label>
+      <input type="text" name="fname"><br>
+
+      <label>Last Name :</label>
+      <input type="text" name="lname"><br>
+
+      <label>Date of Birth :</label>
+      <input type="date" name="dob"><br>
+
+      <label>Email id :</label>
+      <input type="email" name="email"><br>
+
+      <label>Mobile Number:</label>
+      <input type="text" name="mobile"><br>
+
+      <div class="btn-container">
+        <input type="submit" value="SUBMIT">
+        <input type="reset" value="RESET">
+      </div>
+    </form>
+  </div>
+</body>
+</html>

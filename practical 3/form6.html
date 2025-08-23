@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Student Registration Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #6e62d3;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+  h2 {
+    text-decoration: underline;
+    margin-bottom: 20px;
+  }
+  form {
+    background-color: #6e62d3;
+    padding: 20px;
+    display: inline-block;
+    text-align: left;
+  }
+  label {
+    display: inline-block;
+    width: 150px;
+    font-weight: bold;
+    vertical-align: top;
+    margin-bottom: 10px;
+  }
+  input[type="text"],
+  input[type="email"],
+  select,
+  textarea {
+    width: 200px;
+    margin-bottom: 10px;
+    padding: 5px;
+    border: none;
+    border-radius: 2px;
+  }
+  textarea {
+    width: 300px;
+    height: 60px;
+  }
+  .dob-select {
+    width: 70px;
+  }
+  .gender-options,
+  .hobbies-options,
+  .courses-options {
+    display: inline-block;
+    margin-left: 10px;
+  }
+  .qualification-table {
+    margin-top: 20px;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .qualification-table th,
+  .qualification-table td {
+    border: none;
+    padding: 5px;
+    color: white;
+    font-weight: normal;
+  }
+  .qualification-table th {
+    text-align: left;
+  }
+  .qualification-table input {
+    width: 90px;
+  }
+  .small-input {
+    width: 60px;
+  }
+  .submit-reset {
+    margin-top: 15px;
+    text-align: center;
+  }
+  input[type="submit"],
+  input[type="reset"] {
+    padding: 5px 15px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <h2>STUDENT REGISTRATION FORM</h2>
+  <form>
+    <label for="fname">FIRST NAME</label>
+    <input type="text" id="fname" name="fname" maxlength="30" pattern="[A-Za-z ]{1,30}" title="Max 30 characters, letters only" />
+    <span>(max 30 characters a-z and A-Z)</span><br />
+
+    <label for="lname">LAST NAME</label>
+    <input type="text" id="lname" name="lname" maxlength="30" pattern="[A-Za-z ]{1,30}" title="Max 30 characters, letters only" />
+    <span>(max 30 characters a-z and A-Z)</span><br />
+
+    <label>DATE OF BIRTH</label>
+    <select name="dob_day" class="dob-select" aria-label="Day">
+      <option value="">Day</option>
+      <!-- Options 1 to 31 -->
+      ${Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}
+    </select>
+    <select name="dob_month" class="dob-select" aria-label="Month">
+      <option value="">Month</option>
+      <option value="1">January</option>
+      <option value="2">February</option>
+      <option value="3">March</option>
+      <option value="4">April</option>
+      <option value="5">May</option>
+      <option value="6">June</option>
+      <option value="7">July</option>
+      <option value="8">August</option>
+      <option value="9">September</option>
+      <option value="10">October</option>
+      <option value="11">November</option>
+      <option value="12">December</option>
+    </select>
+    <select name="dob_year" class="dob-select" aria-label="Year">
+      <option value="">Year</option>
+      <!-- Years from 1980 to current -->
+      ${Array.from({length: 45},(_,i)=>`<option value="${2025 - i}">${2025 - i}</option>`).join('')}
+    </select>
+    <br />
+
+    <label for="email">EMAIL ID</label>
+    <input type="email" id="email" name="email" required />
+    <br />
+
+    <label for="mobile">MOBILE NUMBER</label>
+    <input type="text" id="mobile" name="mobile" maxlength="10" pattern="\d{10}" title="10 digit number" />
+    <span>(10 digit number)</span><br />
+
+    <label>GENDER</label>
+    <span class="gender-options">
+      Male <input type="radio" name="gender" value="male" />
+      Female <input type="radio" name="gender" value="female" />
+    </span><br />
+
+    <label for="address">ADDRESS</label>
+    <textarea id="address" name="address"></textarea><br />
+
+    <label for="city">CITY</label>
+    <input type="text" id="city" name="city" maxlength="30" pattern="[A-Za-z ]{1,30}" title="Max 30 characters, letters only" />
+    <span>(max 30 characters a-z and A-Z)</span><br />
+
+    <label for="pincode">PIN CODE</label>
+    <input type="text" id="pincode" name="pincode" maxlength="6" pattern="\d{6}" title="6 digit number" />
+    <span>(6 digit number)</span><br />
+
+    <label for="state">STATE</label>
+    <input type="text" id="state" name="state" maxlength="30" pattern="[A-Za-z ]{1,30}" title="Max 30 characters, letters only" />
+    <span>(max 30 characters a-z and A-Z)</span><br />
+
+    <label for="country">COUNTRY</label>
+    <input type="text" id="country" name="country" value="India" readonly />
+    <br />
+
+    <label>HOBBIES</label>
+    <span class="hobbies-options">
+      Drawing <input type="checkbox" name="hobbies" value="drawing" />
+      Singing <input type="checkbox" name="hobbies" value="singing" />
+      Dancing <input type="checkbox" name="hobbies" value="dancing" />
+      Sketching <input type="checkbox" name="hobbies" value="sketching" />
+      Others <input type="checkbox" id="other-hobby-check" />
+      <input type="text" id="other-hobby" name="other-hobby" placeholder="Others" />
+    </span><br />
+
+    <label>QUALIFICATION</label><br />
+    <table class="qualification-table">
+      <thead>
+        <tr>
+          <th>Sl.No.</th>
+          <th>Examination</th>
+          <th>Board</th>
+          <th>Percentage</th>
+          <th>Year of Passing</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Class X</td>
+          <td><input type="text" maxlength="10" /></td>
+          <td><input type="text" maxlength="5" pattern="^\d+(\.\d{1,2})?$" title="Up to 2 decimals" /></td>
+          <td><input type="text" maxlength="4" /></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Class XII</td>
+          <td><input type="text" maxlength="10" /></td>
+          <td><input type="text" maxlength="5" pattern="^\d+(\.\d{1,2})?$" title="Up to 2 decimals" /></td>
+          <td><input type="text" maxlength="4" /></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Graduation</td>
+          <td><input type="text" maxlength="10" /></td>
+          <td><input type="text" maxlength="5" pattern="^\d+(\.\d{1,2})?$" title="Up to 2 decimals" /></td>
+          <td><input type="text" maxlength="4" /></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Masters</td>
+          <td><input type="text" maxlength="10" /></td>
+          <td><input type="text" maxlength="5" pattern="^\d+(\.\d{1,2})?$" title="Up to 2 decimals" /></td>
+          <td><input type="text" maxlength="4" /></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label>COURSES APPLIED FOR</label>
+    <span class="courses-options">
+      BCA <input type="radio" name="course" value="bca" />
+      B.Com <input type="radio" name="course" value="bcom" />
+      B.Sc <input type="radio" name="course" value="bsc" />
+      B.A <input type="radio" name="course" value="ba" />
+    </span><br />
+
+    <div class="submit-reset">
+      <input type="submit" value="Submit" />
+      <input type="reset" value="Reset" />
+    </div>
+  </form>
+</body>
+</html>
